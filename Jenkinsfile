@@ -5,7 +5,7 @@ pipeline {
       steps { sh 'sh test.sh' }
     }
     stage('Deploy') {
-      steps { echo 'Pretend deploy: app is ready' }
+      steps { echo 'Pretend deploy: app is readyy' }
     }
   }
 }
