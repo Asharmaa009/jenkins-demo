@@ -1,8 +1,11 @@
 pipeline {
   agent any
   stages {
-    stage('Read my code') {
-      steps { sh 'ls -l' }
+    stage('Test') {
+      steps { sh 'sh test.sh' }
+    }
+    stage('Deploy') {
+      steps { echo 'Pretend deploy: app is ready' }
     }
   }
 }
