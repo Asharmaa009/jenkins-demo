@@ -11,7 +11,7 @@ pipeline {
       steps { sh 'docker build -t $IMAGE:$BUILD_NUMBER .' }
     }
     stage('Run container') {
-      steps { sh 'docker run --rm $IMAGE:$BUILD_NUMBER' }
+      steps { sh sh 'docker run --rm $IMAGE:$BUILD_NUMBER cat /usr/share/nginx/html/index.html' }
     }
     stage('Push image') {
       steps {
