@@ -1,3 +1,3 @@
-FROM alpine:3.20
+FROM nginx:alpine
 COPY app.sh /app.sh
-CMD ["sh", "/app.sh"]
+RUN sh /app.sh > /usr/share/nginx/html/index.html
