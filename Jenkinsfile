@@ -4,8 +4,11 @@ pipeline {
     stage('Test') {
       steps { sh 'sh test.sh' }
     }
-    stage('Deploy') {
-      steps { echo 'Pretend deploy: app is readyyyyyyyyyyyyyyy' }
+    stage('Build image') {
+      steps { sh 'docker build -t jenkins-demo:$BUILD_NUMBER .' }
+    }
+    stage('Run container') {
+      steps { sh 'docker run --rm jenkins-demo:$BUILD_NUMBER' }
     }
   }
 }
