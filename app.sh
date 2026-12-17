@@ -1,1 +1,1 @@
-echo "Hello Devops"
+echo "Hello DevOps"
